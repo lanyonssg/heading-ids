@@ -10,7 +10,7 @@ plugins:
 ```
 
 `<h2>Getting Started</h2>` becomes `<h2 id="getting-started">Getting
-Started</h2>`, and `/guide.html#getting-started` opens the page at that
+Started</h2>`, and `/guide/#getting-started` opens the page at that
 heading. Browsers don't do this without the `id`.
 
 It covers `h1` to `h6` in every HTML and PHP page, whether they were written in

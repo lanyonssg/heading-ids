@@ -28,10 +28,15 @@ def register(lanyon):
 
 
 def after_render(site, page, rendered, path):
-    # Where the page is written, as `path` can be Markdown. "/docs/" is HTML too.
-    if PurePosixPath(str(page.get("uri", path))).suffix.lower() in ("", *HTML_TYPES):
-        return add_ids(rendered)
-    return None
+    # Where the page is written, as `path` can be Markdown.
+    return add_ids(rendered) if _is_html(str(page.get("uri", path))) else None
+
+
+def _is_html(uri):
+    """Whether Lanyon writes a page with this uri as HTML. "/docs/" and "/about" are HTML too."""
+    suffix = PurePosixPath(uri).suffix.lower()
+    # In "/v1.2/" and "/v1.2", the ".2" isn't an extension.
+    return uri.endswith("/") or not re.fullmatch(r"\.[a-z]\w*", suffix) or suffix in HTML_TYPES
 
 
 def add_ids(html):
