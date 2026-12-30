@@ -59,7 +59,8 @@ class HeadingIdsTest(unittest.TestCase):
 <h2>B</h2>""", "b")
 
     def test_only_html_output(self):
-        for uri, changed in {"/a.html": True, "/docs/": True, "/a": True, "/a.php": True, "/a.txt": False, "/a.js": False}.items():
+        for uri, changed in {"/a.html": True, "/docs/": True, "/a": True, "/a.php": True, "/v1.2/": True, "/v1.2": True,
+                             "/x.js/": True, "/a.txt": False, "/a.js": False}.items():
             result = after_render({}, {"uri": uri}, "<h2>A</h2>", Path("a.md"))
             self.assertEqual(result, '<h2 id="a">A</h2>' if changed else None, uri)
 
